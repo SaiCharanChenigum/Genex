@@ -46,11 +46,11 @@ const Navbar = () => {
               priority
             />
             <div className="flex flex-col">
-              <span className="text-2xl font-bold font-heading leading-tight tracking-tight text-primary">
+              <span className="text-3xl font-medium font-[family-name:var(--font-poppins)] leading-none tracking-tight text-primary">
                 GeNex
               </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-secondary">
-                Hospitals & Rehab
+              <span className="text-[11px] tracking-[0.05em] font-medium font-body text-black -mt-0.5">
+                Hospitals And Rehab
               </span>
             </div>
           </Link>
@@ -68,7 +68,7 @@ const Navbar = () => {
               </Link>
             ))}
             <Link
-              href="tel:+919781088108"
+              href="tel:+919121616901"
               className="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-opacity-90 transition-all shadow-md hover:shadow-lg active:scale-95"
             >
               <Phone className="w-4 h-4" />
@@ -110,7 +110,7 @@ const Navbar = () => {
               ))}
               <div className="pt-4">
                 <Link
-                  href="tel:+919781088108"
+                  href="tel:+919121616901"
                   className="flex items-center justify-center gap-2 bg-primary text-white px-6 py-4 rounded-xl font-bold shadow-md"
                 >
                   <Phone className="w-5 h-5" />

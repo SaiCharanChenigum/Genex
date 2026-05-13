@@ -19,7 +19,10 @@ const Footer = () => {
                 height={80} 
                 className="h-14 w-auto object-contain brightness-0 invert" 
               />
-              <span className="text-3xl font-bold font-heading text-white">GeNex</span>
+              <div className="flex flex-col">
+                <span className="text-3xl font-medium font-[family-name:var(--font-poppins)] text-white leading-none">GeNex</span>
+                <span className="text-[10px] tracking-[0.05em] font-medium font-body text-zinc-400 -mt-0.5">Hospitals And Rehab</span>
+              </div>
             </div>
             <p className="text-zinc-400 leading-relaxed mb-6 italic">
               "Integrated Rehabilitation Ecosystem"
@@ -40,7 +43,10 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex gap-3 text-zinc-300">
                 <Phone className="w-5 h-5 text-secondary shrink-0" />
-                <span className="font-medium">+91 97 8108 8108</span>
+                <div className="flex flex-col gap-1">
+                  <span className="font-medium">+91 91216 16901</span>
+                  <span className="font-medium text-zinc-400 text-xs">+91 97 8108 8108</span>
+                </div>
               </li>
               <li className="flex gap-3 text-zinc-300">
                 <Mail className="w-5 h-5 text-secondary shrink-0" />

@@ -43,8 +43,8 @@ const ContactPage = () => {
               <ContactInfoCard 
                 icon={Phone} 
                 title="Call Us" 
-                detail="+91 97810 88108" 
-                subDetail="040 - 45140048"
+                detail="+91 91216 16901" 
+                subDetail="+91 97810 88108"
               />
               <ContactInfoCard 
                 icon={Mail} 

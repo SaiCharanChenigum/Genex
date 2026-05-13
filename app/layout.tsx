@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+import { Outfit, Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/layout/Footer";
 
@@ -11,6 +11,12 @@ const outfit = Outfit({
 const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
+});
+
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -25,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} ${inter.variable} antialiased flex flex-col min-h-screen`}>
+      <body className={`${outfit.variable} ${inter.variable} ${poppins.variable} antialiased flex flex-col min-h-screen`}>
         <div className="flex-grow">
           {children}
         </div>
