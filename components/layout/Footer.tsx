@@ -50,7 +50,7 @@ const Footer = () => {
               </li>
               <li className="flex gap-3 text-zinc-300">
                 <Mail className="w-5 h-5 text-secondary shrink-0" />
-                <span className="font-medium">genexhospitals@gmail.com</span>
+                <span className="font-medium">info@genexhospitalsandrehab.com</span>
               </li>
               <li className="flex gap-3 text-zinc-300">
                 <MapPin className="w-5 h-5 text-secondary shrink-0" />

@@ -29,8 +29,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled ? "glass py-1 shadow-lg" : "bg-transparent py-1"
+      className={`fixed w-full z-50 transition-all duration-300 glass py-1 ${
+        scrolled ? "shadow-lg" : "border-b border-gray-200/50 shadow-sm"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
