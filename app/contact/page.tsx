@@ -11,7 +11,8 @@ import {
   Clock,
   Send,
   MessageSquare,
-  ChevronRight
+  ChevronRight,
+  Loader2
 } from "lucide-react";
 
 const ContactPage = () => {
@@ -154,8 +155,17 @@ const ContactPage = () => {
                     disabled={isSubmitting}
                     className="w-full py-5 bg-primary text-white rounded-full font-bold text-lg shadow-xl hover:bg-opacity-90 hover:shadow-primary/30 transition-all flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                    {!isSubmitting && <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                      </>
+                    )}
                   </button>
                 </form>
               </div>

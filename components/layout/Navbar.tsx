@@ -2,13 +2,30 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [loadingLink, setLoadingLink] = useState<string | null>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    // Clear loading state when path changes (navigation completes)
+    setLoadingLink(null);
+  }, [pathname]);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (pathname === href) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      setLoadingLink(href);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,9 +78,11 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-text-main hover:text-primary transition-colors relative group"
+                onClick={(e) => handleNavClick(e, link.href)}
+                className="text-sm font-medium text-text-main hover:text-primary transition-colors relative group flex items-center gap-1.5"
               >
                 {link.name}
+                {loadingLink === link.href && <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
               </Link>
             ))}
@@ -102,10 +121,14 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="block px-3 py-4 text-base font-medium text-text-main hover:text-primary hover:bg-gray-50 rounded-xl transition-all"
+                  onClick={(e) => {
+                    setIsOpen(false);
+                    handleNavClick(e, link.href);
+                  }}
+                  className="flex items-center justify-between px-3 py-4 text-base font-medium text-text-main hover:text-primary hover:bg-gray-50 rounded-xl transition-all"
                 >
                   {link.name}
+                  {loadingLink === link.href && <Loader2 className="w-4 h-4 animate-spin text-primary" />}
                 </Link>
               ))}
               <div className="pt-4">

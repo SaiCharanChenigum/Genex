@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
 import EmergencySupport from "@/components/sections/EmergencySupport";
+import Testimonials from "@/components/sections/Testimonials";
 import { Phone, Mail, MapPin, CheckCircle2, Users, Award, ShieldCheck, Bed, Clock } from "lucide-react";
 
 export default function Home() {
@@ -122,6 +123,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Testimonials />
 
     </main>
   );

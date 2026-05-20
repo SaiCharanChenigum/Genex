@@ -2,9 +2,19 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 
 const Footer = () => {
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "About Us", href: "/about" },
+    { name: "Services", href: "/services" },
+    { name: "Facilities", href: "/facilities" },
+    { name: "Blog", href: "/blog" },
+    { name: "Contact", href: "/contact" },
+  ];
+
   return (
     <footer className="bg-zinc-950 text-white py-16 border-t border-white/5">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -28,12 +38,12 @@ const Footer = () => {
               "Integrated Rehabilitation Ecosystem"
             </p>
             <div className="flex gap-4">
-              <div className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition-colors cursor-pointer group">
+              <a href="tel:+919121616901" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition-colors cursor-pointer group">
                 <Phone className="w-5 h-5 group-hover:scale-110" />
-              </div>
-              <div className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition-colors cursor-pointer group">
+              </a>
+              <a href="mailto:info@genexhospitalsandrehab.com" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition-colors cursor-pointer group">
                 <Mail className="w-5 h-5 group-hover:scale-110" />
-              </div>
+              </a>
             </div>
           </div>
           
@@ -63,11 +73,13 @@ const Footer = () => {
           <div>
             <h4 className="text-xl font-bold font-heading mb-6 text-secondary">Quick Links</h4>
             <ul className="space-y-3 text-zinc-400">
-              <li><a href="#about" className="hover:text-primary transition-colors flex items-center gap-2 group"><div className="w-1.5 h-1.5 bg-zinc-700 rounded-full group-hover:bg-primary"></div> Our Journey</a></li>
-              <li><a href="#services" className="hover:text-primary transition-colors flex items-center gap-2 group"><div className="w-1.5 h-1.5 bg-zinc-700 rounded-full group-hover:bg-primary"></div> Specialties</a></li>
-              <li><a href="/facilities" className="hover:text-primary transition-colors flex items-center gap-2 group"><div className="w-1.5 h-1.5 bg-zinc-700 rounded-full group-hover:bg-primary"></div> Facilities</a></li>
-              <li><a href="/blog" className="hover:text-primary transition-colors flex items-center gap-2 group"><div className="w-1.5 h-1.5 bg-zinc-700 rounded-full group-hover:bg-primary"></div> Blog & News</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2 group"><div className="w-1.5 h-1.5 bg-zinc-700 rounded-full group-hover:bg-primary"></div> Appointment</a></li>
+              {navLinks.map((link) => (
+                <li key={link.name}>
+                  <Link href={link.href} className="hover:text-primary transition-colors flex items-center gap-2 group">
+                    <div className="w-1.5 h-1.5 bg-zinc-700 rounded-full group-hover:bg-primary"></div> {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
