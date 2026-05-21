@@ -17,7 +17,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
+    <section className="relative min-h-[75vh] sm:min-h-screen flex items-center pt-20 pb-10 sm:pb-16 overflow-hidden">
       {/* Background with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -27,7 +27,7 @@ const Hero = () => {
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 sm:via-white/80 to-white/60 sm:to-transparent"></div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -40,23 +40,23 @@ const Hero = () => {
             className="max-w-2xl"
           >
 
-            <h1 className="text-5xl md:text-7xl font-bold font-heading text-text-main leading-tight mb-6">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold font-heading text-text-main leading-tight mb-6">
               Redefining <span className="gradient-text">Recovery</span> Through Innovation
             </h1>
 
-            <p className="text-lg text-text-muted mb-8 leading-relaxed max-w-lg">
+            <p className="text-base sm:text-lg text-text-muted mb-8 leading-relaxed max-w-lg">
               GeNex Hospitals & Rehab combines advanced technology with expert clinical teams to provide personalized treatment plans for every patient.
             </p>
 
             <div className="flex flex-wrap gap-4">
-              <a href="#services" className="bg-primary text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:-translate-y-1 transition-all flex items-center gap-2 group">
+              <a href="#services" className="bg-primary text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg shadow-xl hover:-translate-y-1 transition-all flex items-center gap-2 group">
                 Explore Programs
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
               <button 
                 onClick={handleFacilitiesClick}
                 disabled={isFacilitiesLoading}
-                className="bg-white text-text-main border-2 border-gray-100 px-8 py-4 rounded-full font-bold text-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="bg-white text-text-main border-2 border-gray-100 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {isFacilitiesLoading ? (
                   <>

@@ -78,11 +78,11 @@ const ContactPage = () => {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl font-bold font-heading text-text-main mb-4"
+            className="text-3xl sm:text-5xl font-bold font-heading text-text-main mb-4"
           >
             Get In <span className="text-primary italic">Touch</span>
           </motion.h1>
-          <p className="text-xl text-text-muted max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto px-2">
             Have questions or need to book an appointment? We're here to help you 24/7.
           </p>
         </div>
@@ -122,7 +122,7 @@ const ContactPage = () => {
 
             {/* Contact Form */}
             <div className="lg:col-span-3">
-              <div className="bg-white p-10 md:p-16 rounded-[4rem] shadow-2xl border border-gray-100 relative overflow-hidden">
+              <div className="bg-white p-6 sm:p-10 md:p-16 rounded-[2rem] sm:rounded-[4rem] shadow-2xl border border-gray-100 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full"></div>
 
                 <h2 className="text-3xl font-bold font-heading text-text-main mb-8">Send us a Message</h2>
@@ -195,13 +195,13 @@ const ContactPage = () => {
 };
 
 const ContactInfoCard = ({ icon: Icon, title, detail, subDetail }: { icon: any, title: string, detail: string, subDetail: string }) => (
-  <div className="bg-white p-8 rounded-[2.5rem] shadow-sm border border-gray-50 flex items-center gap-6 group hover:shadow-xl transition-all">
+  <div className="bg-white p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] shadow-sm border border-gray-50 flex items-center gap-4 sm:gap-6 group hover:shadow-xl transition-all">
     <div className="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-primary transition-colors">
       <Icon className="w-6 h-6 text-primary group-hover:text-white" />
     </div>
     <div className="min-w-0 flex-1">
       <h4 className="text-xs font-bold text-primary uppercase tracking-widest mb-1">{title}</h4>
-      <p className="text-[15px] xl:text-lg font-bold text-text-main leading-tight truncate" title={detail}>{detail}</p>
+      <p className="text-[13px] sm:text-[15px] xl:text-lg font-bold text-text-main leading-tight truncate" title={detail}>{detail}</p>
       <p className="text-sm text-text-muted mt-1">{subDetail}</p>
     </div>
   </div>

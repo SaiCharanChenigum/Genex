@@ -71,6 +71,16 @@ h1, h2, h3, h4, h5, h6 {
   width: max-content;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused !important;
+/* Desktop: pause on hover */
+@media (hover: hover) {
+  .marquee-pausable:hover {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Mobile: pause only on tap-and-hold, resume when finger lifts */
+@media (hover: none) {
+  .marquee-pausable:active {
+    animation-play-state: paused !important;
+  }
 }

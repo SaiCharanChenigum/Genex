@@ -40,7 +40,7 @@ const FacilitiesPage = () => {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-3xl"
           >
-            <h1 className="text-5xl md:text-6xl font-bold font-heading mb-6">World-Class <span className="text-secondary">Infrastructure</span></h1>
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-heading mb-6">World-Class <span className="text-secondary">Infrastructure</span></h1>
             <p className="text-xl opacity-80 leading-relaxed">
               GeNex Hospitals & Rehab merges high-end medical units with advanced therapy zones to create a truly integrated healing ecosystem.
             </p>
@@ -65,12 +65,12 @@ const FacilitiesPage = () => {
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-video bg-gray-100 rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white">
+              <div className="aspect-video bg-gray-100 rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl border-4 sm:border-8 border-white">
                 <img src="/hero-bg.png" alt="Hospital Tech" className="w-full h-full object-cover" />
               </div>
-              <div className="absolute -bottom-6 -left-6 bg-secondary p-8 rounded-3xl shadow-xl text-white">
-                <p className="text-3xl font-bold">24/7</p>
-                <p className="text-sm opacity-80 uppercase tracking-widest">Emergency Care</p>
+              <div className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-secondary p-4 sm:p-8 rounded-2xl sm:rounded-3xl shadow-xl text-white">
+                <p className="text-xl sm:text-3xl font-bold">24/7</p>
+                <p className="text-xs sm:text-sm opacity-80 uppercase tracking-widest">Emergency Care</p>
               </div>
             </div>
           </div>
@@ -122,7 +122,7 @@ const FacilitiesPage = () => {
           <div className="grid md:grid-cols-3 gap-8">
             {rooms.map((room, idx) => (
               <div key={idx} className="group cursor-default">
-                <div className="aspect-[4/5] bg-gray-50 rounded-[3rem] mb-6 overflow-hidden relative border border-gray-100">
+                <div className="aspect-[4/5] bg-gray-50 rounded-[2rem] sm:rounded-[3rem] mb-6 overflow-hidden relative border border-gray-100">
                   <div className="absolute inset-0 flex items-center justify-center">
                     <Bed className="w-24 h-24 text-gray-200 group-hover:scale-110 transition-transform duration-500" />
                   </div>

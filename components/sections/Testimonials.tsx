@@ -60,7 +60,7 @@ const testimonials = [
 ];
 
 const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] }) => (
-  <div className="w-[350px] shrink-0 bg-white p-8 rounded-3xl shadow-lg border border-gray-100 flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300 whitespace-normal">
+  <div className="w-[300px] sm:w-[350px] shrink-0 bg-white p-6 sm:p-8 rounded-3xl shadow-lg border border-gray-100 flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300 whitespace-normal">
     <div>
       <Quote className="w-10 h-10 text-primary/20 mb-4" />
       <p className="text-text-muted leading-relaxed mb-6 italic">
@@ -112,7 +112,7 @@ const Testimonials = () => {
 
         {/* Marquee Container */}
         <div className="relative w-full flex overflow-x-hidden pb-8">
-          <div className="flex gap-6 animate-marquee whitespace-nowrap px-4 hover:[animation-play-state:paused]">
+          <div className="flex gap-6 animate-marquee whitespace-nowrap px-4 marquee-pausable">
             {testimonials.map((testimonial, idx) => (
               <TestimonialCard key={`1-${idx}`} testimonial={testimonial} />
             ))}

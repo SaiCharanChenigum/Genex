@@ -32,7 +32,7 @@ const AboutPage = () => {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-3xl"
           >
-            <h1 className="text-5xl md:text-6xl font-bold font-heading text-text-main mb-6">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-heading text-text-main mb-6">
               Our Journey of <span className="text-primary italic">Compassion</span>
             </h1>
             <p className="text-xl text-text-muted leading-relaxed">
@@ -48,7 +48,7 @@ const AboutPage = () => {
           <div className="grid md:grid-cols-2 gap-12">
             <motion.div 
               whileHover={{ y: -10 }}
-              className="p-12 rounded-[3rem] bg-white border border-gray-100 shadow-xl relative overflow-hidden group"
+              className="p-8 sm:p-12 rounded-[2rem] sm:rounded-[3rem] bg-white border border-gray-100 shadow-xl relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
                 <Target className="w-24 h-24 text-primary" />
@@ -64,7 +64,7 @@ const AboutPage = () => {
 
             <motion.div 
               whileHover={{ y: -10 }}
-              className="p-12 rounded-[3rem] bg-white border border-gray-100 shadow-xl relative overflow-hidden group"
+              className="p-8 sm:p-12 rounded-[2rem] sm:rounded-[3rem] bg-white border border-gray-100 shadow-xl relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
                 <Eye className="w-24 h-24 text-secondary" />
@@ -110,7 +110,7 @@ const AboutPage = () => {
                 key={idx}
                 initial={{ opacity: 0, x: idx === 0 ? -20 : 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                className="bg-white p-8 rounded-[2.5rem] shadow-lg border border-gray-50 flex items-center gap-6"
+                className="bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] shadow-lg border border-gray-50 flex flex-col sm:flex-row items-center gap-4 sm:gap-6"
               >
                 <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                   <UserCircle className="w-16 h-16 text-primary/40" />

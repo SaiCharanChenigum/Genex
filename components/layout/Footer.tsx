@@ -16,9 +16,9 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-zinc-950 text-white py-16 border-t border-white/5">
+    <footer className="bg-zinc-950 text-white py-10 sm:py-16 border-t border-white/5">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-12 border-b border-white/10 pb-12 mb-12">
+        <div className="grid md:grid-cols-3 gap-8 sm:gap-12 border-b border-white/10 pb-10 sm:pb-12 mb-10 sm:mb-12">
           {/* Brand & Mission */}
           <div>
             <div className="flex items-center gap-3 mb-6">
@@ -27,10 +27,10 @@ const Footer = () => {
                 alt="GeNex Hospitals Logo" 
                 width={200} 
                 height={80} 
-                className="h-14 w-auto object-contain brightness-0 invert" 
+                className="h-10 sm:h-14 w-auto object-contain brightness-0 invert" 
               />
               <div className="flex flex-col">
-                <span className="text-3xl font-medium font-[family-name:var(--font-poppins)] text-white leading-none">GeNex</span>
+                <span className="text-2xl sm:text-3xl font-medium font-[family-name:var(--font-poppins)] text-white leading-none">GeNex</span>
                 <span className="text-[10px] tracking-[0.05em] font-medium font-body text-zinc-400 -mt-0.5">Hospitals And Rehab</span>
               </div>
             </div>
@@ -54,17 +54,17 @@ const Footer = () => {
               <li className="flex gap-3 text-zinc-300">
                 <Phone className="w-5 h-5 text-secondary shrink-0" />
                 <div className="flex flex-col gap-1">
-                  <span className="font-medium">+91 91216 16901</span>
+                  <span className="font-medium text-sm sm:text-base">+91 91216 16901</span>
                   <span className="font-medium text-zinc-400 text-xs">+91 97 8108 8108</span>
                 </div>
               </li>
               <li className="flex gap-3 text-zinc-300">
                 <Mail className="w-5 h-5 text-secondary shrink-0" />
-                <span className="font-medium">info@genexhospitalsandrehab.com</span>
+                <span className="font-medium text-sm sm:text-base break-all sm:break-normal">info@genexhospitalsandrehab.com</span>
               </li>
               <li className="flex gap-3 text-zinc-300">
                 <MapPin className="w-5 h-5 text-secondary shrink-0" />
-                <span className="font-medium">Rcpuram Bus depot road Patancheru Hyderabad - 502032</span>
+                <span className="font-medium text-sm sm:text-base">Rcpuram Bus depot road Patancheru Hyderabad - 502032</span>
               </li>
             </ul>
           </div>

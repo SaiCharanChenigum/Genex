@@ -66,7 +66,7 @@ const ServicesPage = () => {
           <motion.h1 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-5xl font-bold font-heading text-text-main mb-4"
+            className="text-3xl sm:text-5xl font-bold font-heading text-text-main mb-4"
           >
             Comprehensive <span className="text-primary italic">Healthcare</span>
           </motion.h1>
@@ -143,10 +143,10 @@ const ServicesPage = () => {
       {/* Call to Action */}
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <div className="bg-primary rounded-[4rem] p-12 md:p-20 text-center relative overflow-hidden">
+          <div className="bg-primary rounded-[2rem] sm:rounded-[4rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-            <h2 className="text-4xl md:text-5xl font-bold font-heading text-white mb-6 relative z-10">Need a Specialized Consultation?</h2>
-            <p className="text-white/80 text-xl mb-10 relative z-10">Our expert team is here to guide you through your recovery journey.</p>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold font-heading text-white mb-6 relative z-10">Need a Specialized Consultation?</h2>
+            <p className="text-white/80 text-base sm:text-xl mb-10 relative z-10">Our expert team is here to guide you through your recovery journey.</p>
             <button className="bg-white text-primary px-10 py-5 rounded-full font-bold text-lg shadow-xl hover:scale-105 transition-all relative z-10 flex items-center gap-2 mx-auto">
               <Plus className="w-5 h-5" />
               Book Appointment
