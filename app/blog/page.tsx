@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "@/components/layout/Navbar";
+import emailjs from '@emailjs/browser';
 import { motion } from "framer-motion";
-import { Calendar, User, ArrowRight, Search, Tag } from "lucide-react";
+import { Calendar, User, ArrowRight, Search, Tag, Loader2, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 
 const blogPosts = [
@@ -46,6 +47,48 @@ const blogPosts = [
 ];
 
 const BlogPage = () => {
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [isSubscribing, setIsSubscribing] = useState(false);
+  const [subStatus, setSubStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: "" });
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(newsletterEmail)) {
+      setSubStatus({ type: 'error', message: "Please enter a valid email address." });
+      return;
+    }
+
+    setIsSubscribing(true);
+    setSubStatus({ type: null, message: "" });
+
+    try {
+      await emailjs.send(
+        "service_m5hkip8",
+        "template_sanky3i",
+        {
+          subscriber_email: newsletterEmail,
+          subscribe_date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
+        },
+        {
+          publicKey: "yqs2rE1iBu1XBjXir"
+        }
+      );
+
+      setSubStatus({ type: 'success', message: "Subscribed successfully! 🎉" });
+      setNewsletterEmail("");
+      // Auto-clear success message after 5s
+      setTimeout(() => setSubStatus({ type: null, message: "" }), 5000);
+    } catch (error: any) {
+      console.error("Newsletter subscription failed:", error);
+      setSubStatus({ type: 'error', message: "Subscription failed. Please try again." });
+    } finally {
+      setIsSubscribing(false);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-white">
       <Navbar />
@@ -178,16 +221,43 @@ const BlogPage = () => {
                 <p className="text-white/80 text-sm mb-6 relative z-10">
                   Subscribe to our newsletter for exclusive health tips and hospital updates.
                 </p>
-                <div className="space-y-3 relative z-10">
+                <form onSubmit={handleSubscribe} className="space-y-3 relative z-10">
                   <input 
-                    type="email" 
+                    type="email"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Your email address"
-                    className="w-full px-4 py-3 bg-white/20 rounded-xl text-sm placeholder:text-white/50 focus:outline-none border border-white/20"
+                    required
+                    disabled={isSubscribing}
+                    className="w-full px-4 py-3 bg-white/20 rounded-xl text-sm placeholder:text-white/50 focus:outline-none border border-white/20 disabled:opacity-50"
                   />
-                  <button className="w-full py-3 bg-white text-secondary font-bold rounded-xl text-sm hover:bg-gray-100 transition-all active:scale-95 shadow-lg">
-                    Subscribe Now
+                  <button
+                    type="submit"
+                    disabled={isSubscribing}
+                    className="w-full py-3 bg-white text-secondary font-bold rounded-xl text-sm hover:bg-gray-100 transition-all active:scale-95 shadow-lg disabled:opacity-70 disabled:active:scale-100 flex items-center justify-center gap-2"
+                  >
+                    {isSubscribing ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Subscribing...
+                      </>
+                    ) : subStatus.type === 'success' ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4" />
+                        Subscribed!
+                      </>
+                    ) : (
+                      "Subscribe Now"
+                    )}
                   </button>
-                </div>
+
+                  {/* Status Message */}
+                  {subStatus.type === 'error' && (
+                    <p className="text-xs text-center font-medium text-red-200">
+                      {subStatus.message}
+                    </p>
+                  )}
+                </form>
               </div>
             </aside>
 

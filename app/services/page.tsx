@@ -80,7 +80,7 @@ const ServicesPage = () => {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex items-center gap-4 mb-12">
-            <div className="w-12 h-1 h-px bg-primary"></div>
+            <div className="w-12 h-1 shrink-0 bg-primary"></div>
             <h2 className="text-3xl font-bold font-heading text-text-main">Specialty Medical Services</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -90,8 +90,8 @@ const ServicesPage = () => {
                 whileHover={{ scale: 1.05 }}
                 className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm flex items-center gap-3 group transition-all hover:border-primary/20 hover:shadow-lg"
               >
-                <div className="w-2 h-2 rounded-full bg-primary/40 group-hover:bg-primary"></div>
-                <span className="font-semibold text-text-main group-hover:text-primary">{service}</span>
+                <div className="w-2 h-2 rounded-full bg-primary/40 group-hover:bg-primary shrink-0"></div>
+                <span className="font-semibold text-text-main group-hover:text-primary leading-tight">{service}</span>
               </motion.div>
             ))}
           </div>
@@ -102,8 +102,8 @@ const ServicesPage = () => {
       <section className="py-20 bg-surface">
         <div className="container mx-auto px-4">
           <div className="flex items-center gap-4 mb-12 justify-end">
-            <h2 className="text-3xl font-bold font-heading text-text-main">Advanced Rehabilitation</h2>
-            <div className="w-12 h-1 h-px bg-secondary"></div>
+            <h2 className="text-3xl font-bold font-heading text-text-main text-right">Advanced Rehabilitation</h2>
+            <div className="w-12 h-1 shrink-0 bg-secondary"></div>
           </div>
           
           <div className="grid lg:grid-cols-2 gap-8">
